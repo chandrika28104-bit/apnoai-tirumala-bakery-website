@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tirumala Bakery — Cakes, Snacks &amp; Breakfast in Tirupati</title>
+  <meta name="description" content="Tirumala Bakery in Tirupati, Andhra Pradesh. Rated 4.3/5 across 1,407 Google reviews. Popular for Pineapple Cake, Choco Truffle, Honey Cake, snacks, and breakfast.">
+  <meta property="og:title" content="Tirumala Bakery — Tirupati, Andhra Pradesh">
+  <meta property="og:description" content="Fresh cakes, snacks, and breakfast at Tirumala Bakery in Tirupati. Dine-in, takeaway, delivery, in-store shopping, and pickup.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & DM Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (Warm Cream, Brown & Soft Golden Palette)
+       ========================================================================== */
+    :root {
+      --bg-cream: #FCF8F3;          /* 60% Dominant Warm Cream Canvas */
+      --bg-surface: #FFFFFF;        /* Clean Card Surface */
+      --bg-warm-soft: #F7EAE0;      /* 30% Soft Warm Structural Surface */
+      --bg-warm-tint: #FBF1E6;      /* Subtle Hover & Accent Tint */
+      --border-hairline: #E7D8CB;   /* Warm Hairline Divider */
+
+      --brown-dark: #3B2316;        /* Primary Headings & Dark Ink */
+      --brown-body: #5C4334;        /* Readable Body Text */
+      --brown-muted: #7D6455;       /* Supporting Metadata */
+
+      --accent-sienna: #9A4624;     /* 10% Primary Interactive Accent */
+      --accent-sienna-hover: #7D361A;
+      --accent-gold: #E5B375;       /* Soft Golden Bakery Highlight */
+      --accent-gold-hover: #ECA95E;
+      --star-gold: #C77D2B;
+      --whatsapp-green: #1D7A46;    /* Accessible WhatsApp Button Green */
+      --whatsapp-hover: #166037;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+      --container-max: 1180px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-soft: 0 10px 30px rgba(59, 35, 22, 0.06);
+      --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & ACCESSIBILITY
+       ========================================================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-cream);
+      color: var(--brown-body);
+      line-height: 1.65;
+      font-size: 16px;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-sienna);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       3. NAVBAR (Single-Row Three-Zone Contract)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(252, 248, 243, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      height: 68px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--brown-body);
+      white-space: nowrap;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.18s var(--transition-smooth);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--accent-sienna);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s var(--transition-smooth);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--brown-dark);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav-cta {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-sienna);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background-color 0.18s var(--transition-smooth), transform 0.18s var(--transition-smooth);
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-sienna-hover);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      background-color: var(--bg-surface);
+      color: var(--brown-dark);
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 24px 20px;
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mobile-menu.is-open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 12px 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brown-dark);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+      margin-top: 8px;
+      background-color: var(--accent-sienna);
+      color: #FFFFFF;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: inline-flex;
+      }
+
+      .menu-toggle,
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      background-color: var(--brown-dark);
+      overflow: hidden;
+      padding: 56px 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        min-height: 540px;
+        padding: 72px 0;
+      }
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(38, 21, 12, 0.90) 0%,
+        rgba(48, 27, 16, 0.74) 55%,
+        rgba(48, 27, 16, 0.40) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      color: #FCF8F3;
+      animation: heroFadeUp 0.6s var(--transition-smooth) both;
+    }
+
+    .hero-kicker {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #F4D2A4;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.6vw, 3.65rem);
+      line-height: 1.12;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+
+    .hero-description {
+      font-size: 1.0625rem;
+      color: #F5EAE0;
+      max-width: 54ch;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 26px;
+      border-radius: 8px;
+      background-color: var(--accent-gold);
+      color: #2A160B;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s var(--transition-smooth), transform 0.18s var(--transition-smooth);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 26px;
+      border-radius: 8px;
+      background-color: rgba(252, 248, 243, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(252, 248, 243, 0.55);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.18s var(--transition-smooth), transform 0.18s var(--transition-smooth);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(252, 248, 243, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       5. SHARED SECTION TYPOGRAPHY
+       ========================================================================== */
+    .section {
+      padding: 54px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 72px 0;
+      }
+    }
+
+    .section-soft {
+      background-color: var(--bg-warm-soft);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+
+    .section-kicker {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent-sienna);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      color: var(--brown-dark);
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--brown-muted);
+    }
+
+    /* ==========================================================================
+       6. ABOUT SECTION
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .about-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(135deg, #EAD6C5 0%, #D9B79E 100%);
+      border: 1px solid var(--border-hairline);
+      aspect-ratio: 4 / 3;
+    }
+
+    .about-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-copy p + p {
+      margin-top: 16px;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 4px;
+    }
+
+    .pillar-text {
+      font-size: 0.9rem;
+      color: var(--brown-muted);
+    }
+
+    @media (min-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1.05fr 1fr;
+        gap: 52px;
+      }
+
+      .about-media {
+        aspect-ratio: auto;
+        min-height: 400px;
+      }
+
+      .about-pillars {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    /* ==========================================================================
+       7. PRODUCTS / MENU SECTION
+       ========================================================================== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .product-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s var(--transition-smooth), box-shadow 0.2s var(--transition-smooth);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .product-image-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #F5E6DA 0%, #EAD2BF 100%);
+      overflow: hidden;
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s var(--transition-smooth);
+    }
+
+    .product-card:hover .product-image-wrap img {
+      transform: scale(1.03);
+    }
+
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      color: var(--brown-dark);
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+
+    .is-broken .img-fallback {
+      display: flex;
+    }
+
+    .is-broken img {
+      display: none;
+    }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-meta {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--brown-muted);
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 0.95rem;
+      color: var(--brown-body);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .product-price-note {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+    }
+
+    .btn-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-warm-tint);
+      color: var(--accent-sienna);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.18s var(--transition-smooth), color 0.18s var(--transition-smooth);
+    }
+
+    .btn-card:hover {
+      background-color: var(--accent-sienna);
+      color: #FFFFFF;
+      border-color: var(--accent-sienna);
+    }
+
+    /* ==========================================================================
+       8. CUSTOMER REVIEWS SECTION (Verified Google Rating & Highlights)
+       ========================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .rating-card,
+    .highlights-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .rating-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .rating-number {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+
+    .rating-out-of {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brown-muted);
+    }
+
+    .review-stars {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--star-gold);
+      margin-bottom: 12px;
+    }
+
+    .review-count {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+
+    .review-summary-text {
+      font-size: 0.95rem;
+      color: var(--brown-body);
+      line-height: 1.7;
+    }
+
+    .highlight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .highlight-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .highlight-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .highlight-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent-sienna);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .highlight-value {
+      font-size: 0.975rem;
+      color: var(--brown-dark);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       9. CONTACT & LOCATION SECTION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1.05fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    .contact-details,
+    .services-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .contact-info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-block-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent-sienna);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .info-block-value {
+      font-size: 1.025rem;
+      color: var(--brown-dark);
+      font-weight: 600;
+    }
+
+    .info-block-note {
+      font-size: 0.9rem;
+      color: var(--brown-muted);
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    .demo-notice {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-warm-tint);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--brown-dark);
+    }
+
+    .delivery-info-card {
+      margin-top: 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .delivery-info-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+
+    .delivery-info-text {
+      font-size: 0.95rem;
+      color: var(--brown-body);
+      line-height: 1.6;
+    }
+
+    .contact-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .btn-sienna {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      background-color: var(--accent-sienna);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-sienna);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      white-space: nowrap;
+      transition: background-color 0.18s var(--transition-smooth), transform 0.18s var(--transition-smooth);
+    }
+
+    .btn-sienna:hover {
+      background-color: var(--accent-sienna-hover);
+      border-color: var(--accent-sienna-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-sienna);
+      color: var(--accent-sienna);
+      background-color: transparent;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      white-space: nowrap;
+      transition: background-color 0.18s var(--transition-smooth), color 0.18s var(--transition-smooth), transform 0.18s var(--transition-smooth);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--accent-sienna);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .contact-services-block {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-summary-text {
+      font-size: 0.9375rem;
+      color: var(--brown-body);
+      line-height: 1.65;
+    }
+
+    .order-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .order-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      color: var(--brown-dark);
+      margin-bottom: 6px;
+    }
+
+    .order-card-sub {
+      font-size: 0.9375rem;
+      color: var(--brown-muted);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .order-card .demo-notice {
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+
+    .required-mark {
+      color: var(--accent-sienna);
+      font-weight: 700;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--brown-dark);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      transition: border-color 0.18s var(--transition-smooth);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-sienna);
+      background-color: #FFFFFF;
+    }
+
+    textarea.form-control {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 24px;
+      margin-top: 4px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--whatsapp-green);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s var(--transition-smooth), transform 0.18s var(--transition-smooth);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    .order-feedback {
+      margin-top: 4px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-warm-tint);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.925rem;
+      line-height: 1.55;
+      color: var(--brown-dark);
+      display: none;
+    }
+
+    .order-feedback.is-visible {
+      display: block;
+    }
+
+    .order-feedback.is-error {
+      background-color: #FDF2EF;
+      border-color: #D99B8C;
+      color: #7D2614;
+    }
+
+    .sr-only-link {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 479px) {
+      .contact-details,
+      .order-card,
+      .rating-card,
+      .highlights-card,
+      .delivery-info-card {
+        padding: 20px;
+      }
+
+      .hero-buttons .btn-primary,
+      .hero-buttons .btn-secondary,
+      .contact-btn-row .btn-sienna,
+      .contact-btn-row .btn-outline {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+    }
+
+    /* ==========================================================================
+       10. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--brown-dark);
+      color: #EBDED3;
+      padding: 56px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(235, 222, 211, 0.16);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1.2fr;
+        gap: 48px;
+      }
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .footer-desc {
+      font-size: 0.925rem;
+      color: #D7C6B8;
+      max-width: 38ch;
+      margin-bottom: 14px;
+    }
+
+    .footer-rating-line {
+      font-size: 0.875rem;
+      color: #F4D2A4;
+      font-weight: 500;
+    }
+
+    .footer-heading {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.925rem;
+      color: #D7C6B8;
+      transition: color 0.18s ease;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.925rem;
+      color: #D7C6B8;
+    }
+
+    .footer-contact-list a {
+      color: #F4D2A4;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-contact-list a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 24px;
+      font-size: 0.9rem;
+      color: #C7B3A3;
+    }
+
+    .footer-demo-note {
+      font-size: 0.875rem;
+      color: #F4D2A4;
+      line-height: 1.5;
+    }
+
+    .footer-credit {
+      color: #EBDED3;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       11. SUBTLE SCROLL REVEAL & INTERACTION ANIMATIONS
+       ========================================================================== */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes orderCardHighlight {
+      0% {
+        box-shadow: 0 0 0 0 rgba(154, 70, 36, 0.28);
+      }
+      100% {
+        box-shadow: 0 0 0 12px rgba(154, 70, 36, 0);
+      }
+    }
+
+    .order-card.is-highlighted {
+      animation: orderCardHighlight 0.8s var(--transition-smooth);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s var(--transition-smooth), transform 0.45s var(--transition-smooth);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-content,
+      .order-card.is-highlighted {
+        animation: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .product-card,
+      .btn-primary,
+      .btn-secondary,
+      .btn-sienna,
+      .btn-outline,
+      .btn-card,
+      .btn-whatsapp {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. NAVBAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="#home" class="brand-logo">Tirumala Bakery</a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+919989896634" class="nav-cta" data-phone-link>Call Now</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+919989896634" data-phone-link>Call Now</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <img
+        src="/src/assets/images/hero_bakery_spread_1795766529445.jpg"
+        alt="Freshly baked cakes, pastries, and bakery snacks at Tirumala Bakery"
+        class="hero-bg"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none'"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-kicker">Tirupati, Andhra Pradesh · Rated 4.3/5 on Google (1,407 Reviews)</p>
+          <h1>Fresh Cakes, Snacks &amp; Morning Bakes in Tirupati.</h1>
+          <p class="hero-description">
+            Welcome to Tirumala Bakery — loved for our Pineapple Cake, Choco Truffle, and special Honey Cake, alongside fresh snacks, breakfast, and bakery treats for dine-in, takeaway, delivery, and pickup.
+          </p>
+          <div class="hero-buttons">
+            <a href="#products" class="btn-primary">Explore Our Menu</a>
+            <a href="#contact" class="btn-secondary">Directions &amp; Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ABOUT THE BAKERY SECTION
+         ====================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <img
+              src="/src/assets/images/about_bakery_craft_1795766529775.jpg"
+              alt="Baker decorating a freshly baked cake at Tirumala Bakery"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.parentElement.classList.add('is-broken')"
+            >
+            <div class="img-fallback">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
+                <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
+                <path d="M2 21h20"></path>
+                <path d="M7 8v3"></path>
+                <path d="M12 8v3"></path>
+                <path d="M17 8v3"></path>
+              </svg>
+              <span>Tirumala Bakery · Tirupati</span>
+            </div>
+          </div>
+
+          <div class="about-copy reveal">
+            <p class="section-kicker">About Tirumala Bakery</p>
+            <h2 class="section-title">A Trusted Neighbourhood Bakery in Tirupati.</h2>
+            <p>
+              Tirumala Bakery serves guests across Tirupati, Andhra Pradesh with freshly prepared cakes, snacks, and everyday bakery items. Whether you are picking up a celebration cake or stopping by for breakfast, our counter brings together popular favourites like Pineapple Cake and Choco Truffle alongside our special Honey Cake.
+            </p>
+            <p>
+              Designed for convenience and comfort, we offer dine-in seating with Wi-Fi alongside takeaway, delivery, in-store pickup, curbside pickup, drive-through, and in-store shopping.
+            </p>
+
+            <div class="about-pillars">
+              <div>
+                <h3 class="pillar-title">Signature Cakes</h3>
+                <p class="pillar-text">Popular Pineapple Cake, Choco Truffle, and our special Honey Cake.</p>
+              </div>
+              <div>
+                <h3 class="pillar-title">Breakfast &amp; Wi-Fi</h3>
+                <p class="pillar-text">Breakfast dining available with comfortable dine-in and Wi-Fi.</p>
+              </div>
+              <div>
+                <h3 class="pillar-title">Flexible Services</h3>
+                <p class="pillar-text">Dine-in, takeaway, delivery, pickup, curbside, and drive-through.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PRODUCTS / MENU SECTION
+         ====================================================================== -->
+    <section id="products" class="section section-soft">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Products &amp; Menu</p>
+          <h2 class="section-title">Popular Cakes &amp; Bakery Specials</h2>
+          <p class="section-subtitle">
+            Discover our customer-favourite cakes, special Honey Cake, and freshly prepared bakery items in Tirupati.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <!-- Product 1: Pineapple Cake -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <img
+                src="/src/assets/images/product_pineapple_cake_1795964986373.jpg"
+                alt="Freshly frosted Pineapple Cake topped with golden pineapple rings and cherries"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.parentElement.classList.add('is-broken')"
+              >
+              <div class="img-fallback">
+                <span>Pineapple Cake</span>
+              </div>
+            </div>
+            <div class="product-body">
+              <p class="product-meta">Popular Product</p>
+              <h3 class="product-title">Pineapple Cake</h3>
+              <p class="product-desc">
+                Light sponge cake layered with smooth whipped cream and sweet pineapple chunks — one of Tirumala Bakery's most requested classics.
+              </p>
+              <div class="product-footer">
+                <span class="product-price-note">Contact for price</span>
+                <button type="button" class="btn-card order-product-btn" data-product="Pineapple Cake">
+                  Order on WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Choco Truffle -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <img
+                src="/src/assets/images/product_choco_truffle_1795964986125.jpg"
+                alt="Rich Choco Truffle cake coated in glossy dark chocolate ganache"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.parentElement.classList.add('is-broken')"
+              >
+              <div class="img-fallback">
+                <span>Choco Truffle</span>
+              </div>
+            </div>
+            <div class="product-body">
+              <p class="product-meta">Popular Product</p>
+              <h3 class="product-title">Choco Truffle</h3>
+              <p class="product-desc">
+                Rich cocoa sponge finished with glossy chocolate ganache and velvety truffle layers, crafted for chocolate lovers and celebrations.
+              </p>
+              <div class="product-footer">
+                <span class="product-price-note">Contact for price</span>
+                <button type="button" class="btn-card order-product-btn" data-product="Choco Truffle">
+                  Order on WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3: Honey Cake -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <img
+                src="/src/assets/images/product_honey_cake_1795964987759.jpg"
+                alt="Traditional golden Honey Cake squares glazed with honey syrup and coconut"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.parentElement.classList.add('is-broken')"
+              >
+              <div class="img-fallback">
+                <span>Honey Cake</span>
+              </div>
+            </div>
+            <div class="product-body">
+              <p class="product-meta">Special Product</p>
+              <h3 class="product-title">Honey Cake</h3>
+              <p class="product-desc">
+                Tirumala Bakery's special soft golden sponge infused with sweet honey syrup, finished with a delicate jam glaze and coconut topping.
+              </p>
+              <div class="product-footer">
+                <span class="product-price-note">Contact for price</span>
+                <button type="button" class="btn-card order-product-btn" data-product="Honey Cake">
+                  Order on WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4: Other Bakery Specials -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <img
+                src="/src/assets/images/product_bakery_specials_1795964986935.jpg"
+                alt="Assorted cakes, flaky pastries, snacks, and bakery items on a wooden tray"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.parentElement.classList.add('is-broken')"
+              >
+              <div class="img-fallback">
+                <span>Other Bakery Specials</span>
+              </div>
+            </div>
+            <div class="product-body">
+              <p class="product-meta">Cakes, Snacks &amp; Bakery Items</p>
+              <h3 class="product-title">Other Bakery Specials</h3>
+              <p class="product-desc">
+                A wide variety of freshly baked cakes, savoury snacks, breakfast items, and everyday bakery treats available in-store and for takeaway.
+              </p>
+              <div class="product-footer">
+                <span class="product-price-note">Contact for price</span>
+                <button type="button" class="btn-card order-product-btn" data-product="Other Bakery Specials">
+                  Order on WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CUSTOMER REVIEWS SECTION
+         ====================================================================== -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Customer Reviews</p>
+          <h2 class="section-title">Rated by Guests Across Tirupati</h2>
+          <p class="section-subtitle">
+            Verified Google rating and customer feedback summary for Tirumala Bakery.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="rating-card reveal">
+            <div>
+              <div class="rating-score-row">
+                <span class="rating-number tabular-nums">4.3</span>
+                <span class="rating-out-of tabular-nums">/ 5.0</span>
+              </div>
+
+              <div class="review-stars" aria-label="Google rating 4.3 out of 5 stars">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+
+              <p class="review-count tabular-nums">Based on 1,407 Google Reviews</p>
+              <p class="review-summary-text">
+                Tirumala Bakery holds a 4.3 out of 5 rating across 1,407 reviews on Google in Tirupati, Andhra Pradesh, recognised by visitors for popular cakes, special Honey Cake, snacks, and convenient service options.
+              </p>
+            </div>
+
+            <div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Tirumala+Bakery+Tirupati+Andhra+Pradesh"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+              >
+                View Reviews on Google
+              </a>
+            </div>
+          </article>
+
+          <article class="highlights-card reveal">
+            <div>
+              <ul class="highlight-list">
+                <li class="highlight-item">
+                  <p class="highlight-label">Popular Choices</p>
+                  <p class="highlight-value">Pineapple Cake &amp; Choco Truffle</p>
+                </li>
+                <li class="highlight-item">
+                  <p class="highlight-label">Bakery Special</p>
+                  <p class="highlight-value">Honey Cake, assorted cakes, snacks &amp; bakery items</p>
+                </li>
+                <li class="highlight-item">
+                  <p class="highlight-label">Dining &amp; Facility</p>
+                  <p class="highlight-value">Breakfast · Wi-Fi</p>
+                </li>
+                <li class="highlight-item">
+                  <p class="highlight-label">Services &amp; Facilities</p>
+                  <p class="highlight-value">Dine-in, Takeaway, Delivery, In-store pickup, Curbside pickup, Drive-through &amp; In-store shopping</p>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CONTACT AND LOCATION SECTION
+         ====================================================================== -->
+    <section id="contact" class="section section-soft">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Contact, Location &amp; Orders</p>
+          <h2 class="section-title">Visit, Call or Order on WhatsApp</h2>
+          <p class="section-subtitle">
+            Reach Tirumala Bakery by phone, open Google Maps for directions, or prepare your order inquiry to send on WhatsApp.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Details, Timings, Directions & Services/Facilities -->
+          <div class="contact-details reveal">
+            <div class="contact-info-stack">
+              <div>
+                <p class="info-block-label">Business Name</p>
+                <p class="info-block-value">Tirumala Bakery</p>
+              </div>
+
+              <div>
+                <p class="info-block-label">Location</p>
+                <p class="info-block-value">Tirupati, Andhra Pradesh</p>
+              </div>
+
+              <div>
+                <p class="info-block-label">Opening &amp; Closing Timings</p>
+                <p class="info-block-value">Business hours to be confirmed</p>
+              </div>
+
+              <div>
+                <p class="info-block-label">Temporary Testing Contact Number</p>
+                <p class="info-block-value tabular-nums">
+                  <a href="tel:+919989896634" data-phone-link data-phone-display>+91 9989896634</a>
+                </p>
+                <p class="demo-notice">
+                  Demo contact number – used for testing purposes only. Not the official bakery number.
+                </p>
+              </div>
+
+              <div class="contact-btn-row">
+                <a href="tel:+919989896634" class="btn-sienna" data-phone-link>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  Call Now
+                </a>
+
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=Tirumala+Bakery+Tirupati+Andhra+Pradesh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  Google Maps Directions
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-services-block">
+              <div>
+                <p class="info-block-label">Services &amp; Facilities</p>
+                <p class="service-summary-text">
+                  Dine-in · Takeaway · Delivery · In-store pickup · Curbside pickup · Drive-through · In-store shopping
+                </p>
+              </div>
+              <div>
+                <p class="info-block-label">Dining &amp; Amenity</p>
+                <p class="service-summary-text">Breakfast · Wi-Fi</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp Order Form -->
+          <div class="order-card reveal" id="orderCard">
+            <h3>Order on WhatsApp</h3>
+            <p class="order-card-sub">
+              Fill in your details below to open a pre-filled WhatsApp message. This form is for testing only and does not place an official order with the bakery.
+            </p>
+            <p class="demo-notice">
+              Demo contact number – used for testing purposes only. Not the official bakery number.
+            </p>
+
+            <form id="whatsappOrderForm" class="form-grid" novalidate>
+              <div class="form-grid-two">
+                <div class="form-group">
+                  <label for="customerName">Customer Name <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    class="form-control"
+                    placeholder="Enter your name"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="orderProduct">Select Product <span class="required-mark" aria-hidden="true">*</span></label>
+                  <select id="orderProduct" name="orderProduct" class="form-control" required>
+                    <option value="Pineapple Cake">Pineapple Cake</option>
+                    <option value="Choco Truffle">Choco Truffle</option>
+                    <option value="Honey Cake">Honey Cake</option>
+                    <option value="Other Bakery Specials">Other Bakery Specials</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-two">
+                <div class="form-group">
+                  <label for="orderQuantity">Quantity / Size <span class="required-mark" aria-hidden="true">*</span></label>
+                  <select id="orderQuantity" name="orderQuantity" class="form-control" required>
+                    <option value="500g / Small">500g / Small</option>
+                    <option value="1 kg / Regular">1 kg / Regular</option>
+                    <option value="2 kg / Large">2 kg / Large</option>
+                    <option value="1 Box / Pack">1 Box / Pack</option>
+                    <option value="Custom Quantity">Custom Quantity</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="eggPreference">Cake Preference</label>
+                  <select id="eggPreference" name="eggPreference" class="form-control">
+                    <option value="Eggless">Eggless</option>
+                    <option value="With Egg">With Egg</option>
+                    <option value="Not Applicable (Snacks / Other Items)">Not Applicable (Snacks / Other Items)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="deliveryAddress">Delivery Address <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="deliveryAddress"
+                  name="deliveryAddress"
+                  class="form-control"
+                  placeholder="Enter your delivery address in Tirupati"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="orderNotes">Additional Notes</label>
+                <textarea
+                  id="orderNotes"
+                  name="orderNotes"
+                  class="form-control"
+                  placeholder="Optional: preferred pickup, takeaway or delivery option, cake message, or special instructions"
+                ></textarea>
+              </div>
+
+              <button type="submit" id="whatsappOrderBtn" class="btn-whatsapp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                Order on WhatsApp
+              </button>
+
+              <a
+                id="whatsappDirectLink"
+                href="https://wa.me/919989896634"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sr-only-link"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                Open WhatsApp
+              </a>
+
+              <div id="orderFeedback" class="order-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Delivery Information Section -->
+        <aside class="delivery-info-card reveal" aria-labelledby="deliveryInfoHeading">
+          <p class="info-block-label">Delivery Information</p>
+          <h3 id="deliveryInfoHeading" class="delivery-info-title">Delivery &amp; Order Confirmation</h3>
+          <p class="delivery-info-text">
+            Delivery availability and charges will be confirmed by the bakery.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       7. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Tirumala Bakery</p>
+          <p class="footer-desc">
+            Serving Tirupati, Andhra Pradesh with Pineapple Cake, Choco Truffle, Honey Cake, breakfast, snacks, and fresh bakery items.
+          </p>
+          <p class="footer-rating-line tabular-nums">Google Rating: 4.3 / 5 (1,407 reviews)</p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Quick Links</p>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Contact Info</p>
+          <ul class="footer-contact-list">
+            <li>Tirumala Bakery · Tirupati, Andhra Pradesh</li>
+            <li>Timings: Business hours to be confirmed</li>
+            <li class="tabular-nums">Demo Phone: <a href="tel:+919989896634" data-phone-link data-phone-display>+91 9989896634</a></li>
+            <li class="footer-demo-note">Demo contact number – used for testing purposes only. Not the official bakery number.</li>
+            <li>Services: Dine-in, Takeaway, Delivery, Pickup, Drive-through</li>
+            <li>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=Tirumala+Bakery+Tirupati+Andhra+Pradesh"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Google Maps Directions
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Tirumala Bakery, Tirupati. All rights reserved.</p>
+        <p class="footer-credit">Developed by Anna Reddy Chandrika | ApnoAI Intern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       8. VANILLA JAVASCRIPT (Mobile Menu, WhatsApp Order Form & Scroll Reveal)
+       ======================================================================== -->
+  <script>
+    // Central contact configuration: replace localNumber/displayPhone here when official bakery number is confirmed
+    const BAKERY_CONTACT_CONFIG = {
+      countryCode: "91",
+      localNumber: "9989896634",
+      displayPhone: "+91 9989896634",
+      isDemoNumber: true
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const fullWhatsappNumber = BAKERY_CONTACT_CONFIG.countryCode + BAKERY_CONTACT_CONFIG.localNumber;
+      const telHref = "tel:+" + fullWhatsappNumber;
+
+      // Sync all phone links and text displays from central config
+      document.querySelectorAll("[data-phone-link]").forEach(function (el) {
+        el.setAttribute("href", telHref);
+      });
+      document.querySelectorAll("[data-phone-display]").forEach(function (el) {
+        el.textContent = BAKERY_CONTACT_CONFIG.displayPhone;
+      });
+
+      // 1. Mobile Navigation Toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const mobileLinks = mobileMenu.querySelectorAll("a");
+
+      function closeMobileMenu() {
+        mobileMenu.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      }
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = mobileMenu.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && mobileMenu.classList.contains("is-open")) {
+          closeMobileMenu();
+          menuToggle.focus();
+        }
+      });
+
+      // 2. WhatsApp Order Form Builder & Validation (Tirumala Bakery)
+      const orderForm = document.getElementById("whatsappOrderForm");
+      const orderCard = document.getElementById("orderCard");
+      const nameInput = document.getElementById("customerName");
+      const productSelect = document.getElementById("orderProduct");
+      const quantitySelect = document.getElementById("orderQuantity");
+      const preferenceSelect = document.getElementById("eggPreference");
+      const addressInput = document.getElementById("deliveryAddress");
+      const notesInput = document.getElementById("orderNotes");
+      const whatsappDirectLink = document.getElementById("whatsappDirectLink");
+      const orderFeedback = document.getElementById("orderFeedback");
+
+      whatsappDirectLink.setAttribute("href", "https://wa.me/" + fullWhatsappNumber);
+
+      function showOrderFeedback(message, isError) {
+        orderFeedback.textContent = message;
+        orderFeedback.classList.add("is-visible");
+        orderFeedback.classList.toggle("is-error", Boolean(isError));
+      }
+
+      function buildWhatsAppUrl() {
+        const customerName = nameInput.value.trim();
+        const product = productSelect.value;
+        const quantity = quantitySelect.value;
+        const preference = preferenceSelect.value;
+        const deliveryAddress = addressInput.value.trim();
+        const notes = notesInput.value.trim();
+
+        let message =
+          "Hello Tirumala Bakery (Tirupati),\n" +
+          "Test Order Inquiry (Demo Number):\n" +
+          "- Customer Name: " + customerName + "\n" +
+          "- Selected Product: " + product + "\n" +
+          "- Quantity / Size: " + quantity + "\n" +
+          "- Cake Preference: " + preference + "\n" +
+          "- Delivery Address: " + deliveryAddress + "\n" +
+          "- Additional Notes: " + (notes || "None");
+
+        return "https://wa.me/" + fullWhatsappNumber + "?text=" + encodeURIComponent(message);
+      }
+
+      function highlightOrderCard() {
+        if (!orderCard) return;
+        orderCard.classList.remove("is-highlighted");
+        void orderCard.offsetWidth;
+        orderCard.classList.add("is-highlighted");
+      }
+
+      orderForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const customerName = nameInput.value.trim();
+        const product = productSelect.value.trim();
+        const quantity = quantitySelect.value.trim();
+        const deliveryAddress = addressInput.value.trim();
+
+        if (!customerName) {
+          showOrderFeedback("Please enter your name before opening WhatsApp.", true);
+          nameInput.focus();
+          return;
+        }
+
+        if (!product) {
+          showOrderFeedback("Please select a product before opening WhatsApp.", true);
+          productSelect.focus();
+          return;
+        }
+
+        if (!quantity) {
+          showOrderFeedback("Please select a quantity or size before opening WhatsApp.", true);
+          quantitySelect.focus();
+          return;
+        }
+
+        if (!deliveryAddress) {
+          showOrderFeedback("Please enter a delivery address before opening WhatsApp.", true);
+          addressInput.focus();
+          return;
+        }
+
+        const whatsappUrl = buildWhatsAppUrl();
+        whatsappDirectLink.href = whatsappUrl;
+        whatsappDirectLink.click();
+
+        showOrderFeedback(
+          "WhatsApp has been opened with your pre-filled test message. Because this uses a temporary testing number, this message does not reach Tirumala Bakery as an official order.",
+          false
+        );
+      });
+
+      // 3. Product Card "Order on WhatsApp" Buttons -> Scroll & Pre-select Product
+      const productButtons = document.querySelectorAll(".order-product-btn");
+      productButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          const selectedProduct = button.getAttribute("data-product");
+          if (selectedProduct) {
+            productSelect.value = selectedProduct;
+            if (selectedProduct === "Other Bakery Specials") {
+              preferenceSelect.value = "Not Applicable (Snacks / Other Items)";
+            } else if (preferenceSelect.value === "Not Applicable (Snacks / Other Items)") {
+              preferenceSelect.value = "Eggless";
+            }
+            showOrderFeedback(
+              selectedProduct + " selected. Enter your name and delivery address, then click Order on WhatsApp.",
+              false
+            );
+          }
+
+          document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+          highlightOrderCard();
+          setTimeout(function () {
+            nameInput.focus({ preventScroll: true });
+          }, 350);
+        });
+      });
+
+      // 4. Subtle Scroll Reveal Animation
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+
+        revealItems.forEach(function (item) {
+          observer.observe(item);
+        });
+      } else {
+        revealItems.forEach(function (item) {
+          item.classList.add("is-visible");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
